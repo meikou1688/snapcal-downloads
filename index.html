@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnapCal 行事曆助理</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#11141B;color:#F2FFFC;font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+ background-image:linear-gradient(104deg,transparent 30%,rgba(44,245,208,.12) 40%,transparent 50%),linear-gradient(76deg,transparent 52%,rgba(255,59,78,.12) 62%,transparent 72%);background-attachment:fixed}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:34px;margin:0 0 4px;color:#2CF5D0;text-shadow:0 0 18px rgba(44,245,208,.5)}
+h1 small{font-size:18px;color:#A9BDB9;font-weight:600;margin-left:10px;text-shadow:none}
+h2{font-size:20px;margin:36px 0 8px;color:#2CF5D0}
+p,li{color:#DCE9E6}
+a{color:#7DF9FF}
+.card{background:#151922;border:1px solid rgba(44,245,208,.4);border-radius:20px;padding:22px 24px;margin:22px 0;box-shadow:6px 6px 16px #040507,-4px -4px 12px #1F2530,0 0 20px rgba(44,245,208,.2)}
+.btn{display:inline-block;margin:6px 10px 6px 0;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;color:#03130F;background:linear-gradient(#2CF5D0,#10C7A6);box-shadow:5px 5px 12px #040507,-4px -4px 10px #1F2530,0 0 16px rgba(44,245,208,.35)}
+.btn.alt{color:#F2FFFC;background:linear-gradient(135deg,#1F2530,#11141B 55%);border:1px solid rgba(44,245,208,.3)}
+footer{margin-top:48px;color:#A9BDB9;font-size:14px}
+footer img{height:44px;display:block;margin-bottom:10px}
+.muted{color:#A9BDB9;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>SnapCal<small>行事曆助理</small></h1>
+<p>把邀請卡、海報或圖卡交給 SnapCal，它會讀出行程名稱、日期、時間與內容，讓你確認後寫進 Google 行事曆，並把原檔存進你指定的 Google Drive 資料夾、掛在行程上當附件。</p>
+
+<div class="card">
+<h2 style="margin-top:0">下載</h2>
+<p>支援 Windows 與 Android。Windows 有安裝版與免安裝版兩種。</p>
+<a class="btn" href="https://github.com/meikou1688/snapcal-downloads/releases/latest">前往下載最新版</a>
+<a class="btn alt" href="privacy.html">隱私權政策</a>
+<p class="muted">目前是測試版。Windows 版尚未簽章，第一次執行若出現「Windows 已保護您的電腦」，請按「其他資訊」再按「仍要執行」。</p>
+</div>
+
+<h2>它會做什麼</h2>
+<ul>
+<li>讀取 PDF、JPG、PNG，或直接用手機拍照。</li>
+<li>自動帶入標題、日期、時間、地點、說明等欄位，每一欄都可以自己修改。</li>
+<li>確認後才寫入你選的 Google 行事曆，可以選行事曆與顏色。</li>
+<li>把原始檔案上傳到你的 Google Drive，並附加到該行程。</li>
+</ul>
+
+<h2>它如何使用你的 Google 帳戶</h2>
+<p>SnapCal 只在你登入並按下確認後，替你建立行事曆行程、讀取你的行事曆清單與顏色設定，以及把你選的檔案上傳到你的 Google Drive。詳細內容請看<a href="privacy.html">隱私權政策</a>。</p>
+
+<footer>
+<img src="logo.png" alt="Meikou Live Studio">
+SnapCal 行事曆助理 · <a href="./">首頁</a> · <a href="privacy.html">隱私權政策</a>
+</footer>
+</main>
+</body>
+</html>
