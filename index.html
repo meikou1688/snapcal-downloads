@@ -20,6 +20,15 @@ a{color:#7DF9FF}
 .btn.alt{color:#F2FFFC;background:linear-gradient(135deg,#1F2530,#11141B 55%);border:1px solid rgba(44,245,208,.3)}
 footer{margin-top:48px;color:#A9BDB9;font-size:14px}
 footer img{height:44px;display:block;margin-bottom:10px}
+.ver{display:inline-block;margin:0 0 6px;padding:4px 14px;border-radius:999px;font-weight:700;color:#2CF5D0;background:#0C0F15;border:1px solid rgba(44,245,208,.45);box-shadow:inset 3px 3px 7px #040507,inset -2px -2px 6px #1F2530}
+.dl{display:flex;flex-wrap:wrap;gap:4px 0}
+.btn small{display:block;font-weight:600;font-size:12px;opacity:.8}
+.stat{display:flex;gap:14px;align-items:baseline;padding:10px 16px;margin:8px 0;border-radius:14px;background:#0C0F15;box-shadow:inset 3px 3px 8px #040507,inset -2px -2px 6px #1F2530}
+.stat b{color:#2CF5D0;font-size:20px;white-space:nowrap}
+.stat span{color:#A9BDB9;font-size:14px}
+details{margin:8px 0;padding:10px 16px;border-radius:14px;background:#151922;border:1px solid rgba(44,245,208,.2)}
+summary{cursor:pointer;font-weight:700;color:#F2FFFC}
+summary small{color:#A9BDB9;font-weight:400;margin-left:8px}
 .muted{color:#A9BDB9;font-size:14px}
 </style>
 </head>
@@ -30,11 +39,32 @@ footer img{height:44px;display:block;margin-bottom:10px}
 
 <div class="card">
 <h2 style="margin-top:0">下載</h2>
-<p>支援 Windows 與 Android。Windows 有安裝版與免安裝版兩種。</p>
-<a class="btn" href="https://github.com/meikou1688/snapcal-downloads/releases/latest">前往下載最新版</a>
-<a class="btn alt" href="privacy.html">隱私權政策</a>
-<p class="muted">目前是測試版。Windows 版尚未簽章，第一次執行若出現「Windows 已保護您的電腦」，請按「其他資訊」再按「仍要執行」。</p>
+<p><span class="ver" id="ver">最新版 1.0.67</span> <span class="muted" id="verdate">2027 年 1 月 1 日發布</span></p>
+<p>支援 Windows 與 Android。Windows 有安裝版與免安裝版兩種，功能相同。</p>
+<div class="dl">
+<a class="btn" id="dl-setup" href="https://github.com/meikou1688/snapcal-downloads/releases/download/v1.0.67/SnapCal-Setup-1.0.67.exe">Windows 安裝版<small id="sz-setup">約 44 MB</small></a>
+<a class="btn" id="dl-zip" href="https://github.com/meikou1688/snapcal-downloads/releases/download/v1.0.67/SnapCal-1.0.67-windows-portable.zip">Windows 免安裝版<small id="sz-zip">約 50 MB</small></a>
+<a class="btn" id="dl-apk" href="https://github.com/meikou1688/snapcal-downloads/releases/download/v1.0.67/SnapCal-1.0.67-android.apk">Android 版<small id="sz-apk">約 240 MB</small></a>
 </div>
+<p><a class="btn alt" href="https://github.com/meikou1688/snapcal-downloads/releases/latest">所有檔案與舊版</a>
+<a class="btn alt" href="privacy.html">隱私權政策</a></p>
+<p class="muted">已經安裝的人不用重新下載：打開 SnapCal 會自動偵測新版，按一下就能更新。</p>
+</div>
+
+<h2>這一版更新了什麼</h2>
+<ul id="notes">
+<li>Android 版的基本辨識也換成和 Windows 相同的離線辨識引擎：用真實邀請卡與海報測試，填對的欄位從大約四分之三提高到大約九成五。檔案一樣只在手機上處理。</li>
+<li>Android 安裝檔不再包含手機用不到的 x86 程式庫。</li>
+</ul>
+
+<h2>安裝說明</h2>
+<ul>
+<li><b>Windows 安裝版</b>：下載後直接執行。<b>免安裝版</b>：解壓縮後執行 snapcal.exe。</li>
+<li>Windows 版尚未簽章，第一次執行若出現「Windows 已保護您的電腦」，請按「其他資訊」再按「仍要執行」。</li>
+<li><b>Android</b>：用手機下載後打開檔案。第一次會問能不能安裝不明來源的應用程式，允許你用的瀏覽器就可以。Android 安裝檔比較大，建議用 Wi-Fi 下載。</li>
+<li>Windows 版從 1.0.60、Android 版從 1.0.67 開始，辨識模型隨程式附上，Windows <b>不必再另外安裝中文或日文的辨識語言</b>。</li>
+<li>目前是測試版。</li>
+</ul>
 
 <h2>它會做什麼</h2>
 <ul>
@@ -44,6 +74,32 @@ footer img{height:44px;display:block;margin-bottom:10px}
 <li>把原始檔案上傳到你的 Google Drive，並附加到該行程。</li>
 </ul>
 
+<h2>兩種辨識方式</h2>
+<ul>
+<li><b>基本辨識</b>：不用填任何金鑰，在你的裝置上離線處理，檔案不會為了辨識傳到別的地方。中文、英文、日文都能讀。</li>
+<li><b>AI 辨識</b>：在設定頁填入你自己的 Claude 或 Gemini 金鑰後使用，通常比較準，手寫字、藝術字也比較讀得出來。</li>
+<li>簡體中文會自動轉成繁體；英文和日文保留原文，不翻譯。</li>
+</ul>
+
+<h2>辨識準確率，請先看</h2>
+<p>辨識結果只是幫你先填好，<b>不保證正確</b>。日期、時間、地點都可能讀錯，儲存前請一定自己核對每一欄。</p>
+<p>2027 年 1 月 1 日用 27 份真實的邀請卡與海報（共 119 個欄位：標題、日期、時間、地點），以基本辨識實際讀一遍：</p>
+<div class="stat"><b>Windows 約 95%</b><span>在 Windows 上實際測得。</span></div>
+<div class="stat"><b>Android 未另外實測</b><span>和 Windows 用同一個辨識模型，但這 27 份沒有在手機上另外測；目前只在模擬器上用 9 張電腦製測試海報測過（38 欄全對）。</span></div>
+<ul>
+<li>找欄位的規則是看過這 27 份之後調整的，所以 95% 是偏樂觀的數字；沒看過的新海報會再低一些。</li>
+<li>花俏字體、手寫字、直排文字、反光或模糊的照片，準確率會明顯更低。</li>
+<li>實際手機的相機、光線和速度都會影響結果。</li>
+<li>年份讀不清楚時，程式會用最接近的未來日期，並把欄位標成需要確認。農曆日期不會換算。</li>
+<li>AI 辨識沒有做過同樣的測試，所以不提供數字。</li>
+</ul>
+<p class="muted">完整的操作說明、準確率與免責聲明，在程式首頁右上角的「說明」裡。</p>
+
+<h2>更新歷程</h2>
+<div id="history">
+<p class="muted">每一版的更新內容都列在<a href="https://github.com/meikou1688/snapcal-downloads/releases">下載區的版本清單</a>。</p>
+</div>
+
 <h2>它如何使用你的 Google 帳戶</h2>
 <p>SnapCal 只在你登入並按下確認後，替你建立行事曆行程、讀取你的行事曆清單與顏色設定，以及把你選的檔案上傳到你的 Google Drive。詳細內容請看<a href="privacy.html">隱私權政策</a>。</p>
 
@@ -52,5 +108,62 @@ footer img{height:44px;display:block;margin-bottom:10px}
 SnapCal 行事曆助理 · <a href="./">首頁</a> · <a href="privacy.html">隱私權政策</a>
 </footer>
 </main>
+<script>
+// 版本、檔案大小、下載連結與更新歷程直接讀公開下載區的版本資料，發新版後不必改這一頁。
+// 讀不到時（離線、被擋）保留上面寫好的內容。
+(function(){
+  var api='https://api.github.com/repos/meikou1688/snapcal-downloads/releases?per_page=30';
+  function $(id){return document.getElementById(id)}
+  function mb(n){return '約 '+Math.round(n/1048576)+' MB'}
+  function day(s){var d=new Date(s);return d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日'}
+  function bullets(body){
+    var out=[],lines=String(body||'').split(/\r?\n/);
+    for(var i=0;i<lines.length;i++){
+      if(/^---/.test(lines[i]))break;
+      var m=/^\s*[-*]\s+(.*)$/.exec(lines[i]);
+      if(m)out.push(m[1].replace(/\*\*/g,''));
+    }
+    return out;
+  }
+  function fill(ul,items){
+    ul.textContent='';
+    items.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+  }
+  function safe(u){return /^https:\/\/github\.com\/meikou1688\/snapcal-downloads\/releases\/download\//.test(u)}
+  fetch(api,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){
+    if(!r.ok)throw new Error(r.status);return r.json();
+  }).then(function(list){
+    list=list.filter(function(r){return !r.draft&&!r.prerelease&&/^v\d/.test(r.tag_name)});
+    if(!list.length)return;
+    var cur=list[0],v=cur.tag_name.replace(/^v/,'');
+    $('ver').textContent='最新版 '+v;
+    $('verdate').textContent=day(cur.published_at)+'發布';
+    var map={'dl-setup':/^SnapCal-Setup-.*\.exe$/,'dl-zip':/windows-portable\.zip$/,'dl-apk':/\.apk$/};
+    Object.keys(map).forEach(function(id){
+      var a=(cur.assets||[]).filter(function(x){return map[id].test(x.name)})[0];
+      if(a&&safe(a.browser_download_url)){
+        $(id).href=a.browser_download_url;
+        $(id.replace('dl-','sz-')).textContent=mb(a.size);
+      }else{
+        $(id).href='https://github.com/meikou1688/snapcal-downloads/releases/latest';
+      }
+    });
+    var now=bullets(cur.body);
+    if(now.length)fill($('notes'),now);
+    var box=$('history');box.textContent='';
+    list.forEach(function(r,i){
+      var items=bullets(r.body);if(!items.length)return;
+      var d=document.createElement('details');if(i===0)d.open=true;
+      var s=document.createElement('summary');s.textContent=r.tag_name.replace(/^v/,'');
+      var sm=document.createElement('small');sm.textContent=day(r.published_at);s.appendChild(sm);
+      var ul=document.createElement('ul');fill(ul,items);
+      d.appendChild(s);d.appendChild(ul);box.appendChild(d);
+    });
+    var p=document.createElement('p');p.className='muted';
+    p.textContent='更早的測試版（1.0.18 以前）沒有放在公開下載區，內容可在程式的「說明」頁看到。';
+    box.appendChild(p);
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
